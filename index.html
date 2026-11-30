@@ -361,7 +361,7 @@ function copyFor(code) {
     prompt_too_large: "This draft is too long. Check one section at a time.",
     no_key: "Add your Anthropic API key above first.",
     bad_key: "Anthropic rejected that API key. Check it and save it again."
-  })[code] || "Couldn't reach the assistant. Try again.";
+  })[code] || "Sorry. You don't have enough rizz.";
 }
 function aiOff(msg) {
   ["checkBtn", "rwBtn"].forEach(id => $(id).disabled = true);
