@@ -35,15 +35,23 @@ export default async function handler(req, res) {
       }
     );
 
-    const data = await response.json();
+    const rawText = await response.text();
+    let data = {};
+    try {
+      data = JSON.parse(rawText);
+    } catch {
+      data = { rawText };
+    }
 
     if (!response.ok) {
       console.error("AI Gateway error:", response.status, data);
-      return res.status(502).json({
+      return res.status(response.status).json({
         error: "AI Gateway request failed",
-        details: data.error?.message || "Check Vercel function logs"
+        upstreamStatus: response.status,
+        details: data.error?.message || data.message || rawText
       });
     }
+
 
     const text = data.choices?.[0]?.message?.content;
 
